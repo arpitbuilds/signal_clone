@@ -201,8 +201,10 @@ export default function SignalClone() {
     if (wsRef.current) wsRef.current.close();
 
     const host = window.location.hostname;
-    // Connect to port 8000 (FastAPI default)
-    const wsUrl = `ws://${host}:8000/ws?token=${token}`;
+    // Connect to port 8000 in dev, or use the public env variable in production
+    const wsUrl = process.env.NEXT_PUBLIC_WS_URL
+      ? `${process.env.NEXT_PUBLIC_WS_URL}?token=${token}`
+      : `ws://${host}:8000/ws?token=${token}`;
     
     const socket = new WebSocket(wsUrl);
     wsRef.current = socket;
