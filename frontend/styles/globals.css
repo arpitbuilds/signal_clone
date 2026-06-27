@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Common presets */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --signal-blue: #2c6bed;
+  --signal-blue-hover: #1b56d3;
+  --danger-red: #ff3b30;
+  --success-green: #34c759;
+  --warning-orange: #ff9500;
+
+  /* Theme: Light (default) */
+  --bg-main: #ffffff;
+  --bg-sidebar: #f6f6f8;
+  --bg-chat-pane: #f0f2f5;
+  --bg-sidebar-hover: #eef1f6;
+  --bg-sidebar-active: #e2e8f0;
+  
+  --border-color: #e2e8f0;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  --bubble-sent: #2c6bed;
+  --bubble-sent-text: #ffffff;
+  --bubble-received: #ffffff;
+  --bubble-received-text: #111827;
+  --bubble-system: #e5e7eb;
+  --bubble-system-text: #4b5563;
+
+  --input-bg: #e2e8f0;
+  --input-text: #111827;
+  --modal-bg: #ffffff;
+  --modal-overlay: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] {
+  /* Theme: Dark */
+  --bg-main: #18181b;
+  --bg-sidebar: #202023;
+  --bg-chat-pane: #121214;
+  --bg-sidebar-hover: #2d2d30;
+  --bg-sidebar-active: #3a3a3e;
+  
+  --border-color: #2e2e32;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  
+  --bubble-sent: #2c6bed;
+  --bubble-sent-text: #ffffff;
+  --bubble-received: #2d2d30;
+  --bubble-received-text: #f4f4f5;
+  --bubble-system: #27272a;
+  --bubble-system-text: #a1a1aa;
+
+  --input-bg: #27272a;
+  --input-text: #f4f4f5;
+  --modal-bg: #202023;
+  --modal-overlay: rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Micro-animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+.animate-pulse {
+  animation: pulse 1.5s infinite ease-in-out;
+}
