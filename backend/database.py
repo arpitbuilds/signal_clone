@@ -3,8 +3,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-# Path to the SQLite database file
-DATABASE_URL = "sqlite:///./signal_clone.db"
+# Path to the SQLite database file (configurable via env variables in production)
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./signal_clone.db")
 
 # Create the SQLAlchemy database engine
 # connect_args={"check_same_thread": False} is required only for SQLite

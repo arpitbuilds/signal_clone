@@ -27,6 +27,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from database import SessionLocal
+
+@app.on_event("startup")
+def on_startup():
+    db = SessionLocal()
+    try:
+        # Check if database is brand new/empty
+        user_count = db.query(models.User).count()
+        if user_count == 0:
+            print("Auto-seeding SQLite database...")
+            from seed import seed_database
+            seed_database()
+    except Exception as e:
+        print(f"Startup seeder warning: {e}")
+    finally:
+        db.close()
+
 # Helper function to convert DB model to schema response
 def serialize_user(user: models.User) -> dict:
     return {
