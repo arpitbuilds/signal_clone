@@ -117,9 +117,19 @@ Ensure you have **Node.js (v18+)** and **Python (v3.10+)** installed on your sys
 
 Open your browser to `http://localhost:3000`.
 
-1. **Log in with seeded accounts**:
-   - **User A**: Username: `alice`, Password: `password123`
-   - **User B**: Username: `bob`, Password: `password123`
+### 🔑 Seeded Test Accounts
+
+| Username | Password | Description / Role |
+| :--- | :--- | :--- |
+| `alice` | `password123` | Test User A (for direct messaging) |
+| `bob` | `password123` | Test User B (for direct messaging) |
+| `charlie` | `password123` | Test User C (Creator & Admin of the group chat) |
+| `dave` | `password123` | Test User D (Seeded contact) |
+
+> [!NOTE]
+> If you choose to **Register** a new account, the SMS verification OTP accepts the mock code **`123456`**.
+
+### 🔍 Verification Steps
 2. **Observe Real-time WebSockets**:
    - Open two browser windows side-by-side (one in Incognito).
    - Log in as `alice` in one and `bob` in the other.

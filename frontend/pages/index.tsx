@@ -942,6 +942,39 @@ export default function SignalClone() {
               <>Don't have an account? <span>Register</span></>
             )}
           </div>
+
+          {!isRegister && (
+            <div style={{ marginTop: "20px", width: "100%", padding: "12px", background: "var(--bg-sidebar)", borderRadius: "8px", border: "1px dashed var(--border-color)", fontSize: "12px" }}>
+              <p style={{ fontWeight: "600", marginBottom: "8px", color: "var(--text-secondary)", textAlign: "center" }}>🔑 Quick Demo Autofill (Click to select):</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center" }}>
+                {["alice", "bob", "charlie"].map(user => (
+                  <button
+                    key={user}
+                    type="button"
+                    onClick={() => {
+                      setPhone(user);
+                      setPassword("password123");
+                    }}
+                    style={{
+                      background: "var(--bg-main)",
+                      border: "1px solid var(--border-color)",
+                      borderRadius: "6px",
+                      padding: "4px 10px",
+                      cursor: "pointer",
+                      fontSize: "12px",
+                      color: "var(--signal-blue)",
+                      fontWeight: "500",
+                      transition: "background-color 0.15s ease"
+                    }}
+                    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "var(--bg-sidebar-hover)")}
+                    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "var(--bg-main)")}
+                  >
+                    {user} (pw: 123)
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
